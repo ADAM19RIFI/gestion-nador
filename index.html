@@ -2,178 +2,212 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gestion Nador</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;
-background:#0b1020;color:#fff;
-}
-header{
-padding:25px 7%;
-background:linear-gradient(120deg,#172554,#4c1d95);
-border-bottom:2px solid #d4a72c;
-}
-.logo{font-size:25px;font-weight:900;color:#f5c451}
-header p{margin-top:9px;color:#ddd}
-.hero{
-padding:65px 7%;text-align:center;
-background:radial-gradient(circle at top,#312e81,#0b1020 70%);
-}
-.hero h1{font-size:35px;margin-bottom:18px}
-.hero h1 span{color:#d4a72c}
-.hero p{color:#cbd5e1;line-height:1.8}
-.search{
-margin:25px auto 0;max-width:450px;
-}
-.search input{
-width:100%;padding:15px;border-radius:12px;
-border:1px solid #7c3aed;background:#172033;
-color:white;font-size:16px;outline:none;
-}
-main{padding:35px 7%}
-h2{margin-bottom:25px;color:#f5c451}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:18px;
-}
-.card{
-background:linear-gradient(145deg,#1e293b,#17132f);
-padding:25px;border-radius:17px;
-border:1px solid #49358a;
-transition:.2s;cursor:pointer;
-}
-.card:hover{transform:translateY(-5px);border-color:#d4a72c}
-.card .icon{font-size:35px;margin-bottom:15px}
-.card h3{font-size:19px;margin-bottom:10px;color:#fff}
-.card p{color:#aebbd0;font-size:14px;line-height:1.6}
-.card button{
-margin-top:18px;padding:10px 17px;
-border:0;border-radius:8px;
-background:linear-gradient(90deg,#4f46e5,#7c3aed);
-color:white;font-weight:bold;cursor:pointer;
-}
-#resources{
-margin-top:35px;padding:25px;
-background:#171d30;border-radius:15px;
-border:1px solid #d4a72c;
-display:none;
-}
-#resources h3{color:#f5c451;margin-bottom:15px}
-.resource{padding:13px;border-bottom:1px solid #38415a}
-.resource a{color:#c4b5fd}
-footer{
-margin-top:50px;text-align:center;padding:25px;
-background:#080c17;color:#9ca3af;
-border-top:1px solid #49358a;
-line-height:2;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Gestion Nador - Plateforme universitaire de cours, résumés et exercices pour les étudiants de l'Université Mohammed Premier.">
+
+  <title>Gestion Nador | Espace Universitaire</title>
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header>
-<div class="logo">✦ GESTION NADOR</div>
-<p>Université Mohammed Premier</p>
-</header>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">✦ GESTION NADOR</div>
+    <p>Université Mohammed Premier</p>
+  </header>
 
-<section class="hero">
-<h1>Bienvenue sur <span>Gestion Nador</span></h1>
-<p>Votre espace universitaire pour apprendre,
-réviser et réussir.</p>
-<div class="search">
-<input id="search" placeholder="Rechercher une matière..."
-oninput="filterCourses()">
-</div>
-</section>
+  <!-- HERO SECTION -->
+  <section class="hero">
 
-<main>
-<h2>📚 Nos 7 matières</h2>
-<div class="grid" id="grid">
+    <h1>
+      Bienvenue sur
+      <span>Gestion Nador</span>
+    </h1>
 
-<div class="card" data-name="math">
-<div class="icon">📐</div>
-<h3>Math</h3>
-<p>Cours, résumés et exercices de mathématiques.</p>
-<button onclick="openCourse('Math')">Voir les cours →</button>
-</div>
+    <p>
+      Votre espace universitaire pour apprendre,
+      réviser et réussir vos études.
+    </p>
 
-<div class="card" data-name="droit">
-<div class="icon">⚖️</div>
-<h3>Droit</h3>
-<p>Les cours et résumés de droit.</p>
-<button onclick="openCourse('Droit')">Voir les cours →</button>
-</div>
+    <div class="search">
+      <input
+        type="search"
+        id="search"
+        placeholder="Rechercher une matière..."
+        oninput="filterCourses()"
+      >
+    </div>
 
-<div class="card" data-name="introduction aux sciences de gestion">
-<div class="icon">📚</div>
-<h3>Introduction aux sciences de gestion</h3>
-<p>Découvrez les bases des sciences de gestion.</p>
-<button onclick="openCourse('Introduction aux sciences de gestion')">Voir les cours →</button>
-</div>
+  </section>
 
-<div class="card" data-name="macroéconomie">
-<div class="icon">📈</div>
-<h3>Macroéconomie</h3>
-<p>Cours et résumés de macroéconomie.</p>
-<button onclick="openCourse('Macroéconomie')">Voir les cours →</button>
-</div>
+  <!-- MAIN CONTENT -->
+  <main>
 
-<div class="card" data-name="microéconomie">
-<div class="icon">📊</div>
-<h3>Microéconomie</h3>
-<p>Notions et exercices de microéconomie.</p>
-<button onclick="openCourse('Microéconomie')">Voir les cours →</button>
-</div>
+    <h2>📚 Nos 7 matières</h2>
 
-<div class="card" data-name="mtu">
-<div class="icon">✍️</div>
-<h3>MTU</h3>
-<p>Méthodologie du travail universitaire.</p>
-<button onclick="openCourse('MTU')">Voir les cours →</button>
-</div>
+    <div class="grid" id="grid">
 
-<div class="card" data-name="comptabilité">
-<div class="icon">🧮</div>
-<h3>Comptabilité</h3>
-<p>Cours, exercices et résumés de comptabilité.</p>
-<button onclick="openCourse('Comptabilité')">Voir les cours →</button>
-</div>
+      <!-- MATH -->
+      <div class="card" data-name="math">
+        <div class="icon">📐</div>
+        <h3>Math</h3>
+        <p>Cours, résumés et exercices de mathématiques.</p>
+        <button onclick="openCourse('Math')">
+          Explorer →
+        </button>
+      </div>
 
-</div>
+      <!-- DROIT -->
+      <div class="card" data-name="droit">
+        <div class="icon">⚖️</div>
+        <h3>Droit</h3>
+        <p>Cours et résumés de droit.</p>
+        <button onclick="openCourse('Droit')">
+          Explorer →
+        </button>
+      </div>
 
-<div id="resources">
-<h3 id="courseTitle"></h3>
-<p>Les ressources de cette matière seront ajoutées prochainement.</p>
-<div class="resource">📖 Cours PDF</div>
-<div class="resource">📝 Résumés</div>
-<div class="resource">✍️ Exercices corrigés</div>
-<div class="resource">📚 Examens</div>
-</div>
-</main>
+      <!-- INTRODUCTION -->
+      <div class="card" data-name="introduction aux sciences de gestion">
+        <div class="icon">📚</div>
+        <h3>Introduction aux sciences de gestion</h3>
+        <p>Découvrez les bases des sciences de gestion.</p>
+        <button onclick="openCourse('Introduction aux sciences de gestion')">
+          Explorer →
+        </button>
+      </div>
 
-<footer>
-<strong style="color:#d4a72c">GESTION NADOR</strong>
-<p>Université Mohammed Premier – Nador</p>
-<p>© 2026 Gestion Nador. Tous droits réservés.</p>
-</footer>
+      <!-- MACRO -->
+      <div class="card" data-name="macroéconomie">
+        <div class="icon">📈</div>
+        <h3>Macroéconomie</h3>
+        <p>Cours et résumés de macroéconomie.</p>
+        <button onclick="openCourse('Macroéconomie')">
+          Explorer →
+        </button>
+      </div>
 
-<script>
-function openCourse(name){
-document.getElementById('resources').style.display='block';
-document.getElementById('courseTitle').textContent=name;
-document.getElementById('resources').scrollIntoView({behavior:'smooth'});
-}
-function filterCourses(){
-let value=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(card=>{
-card.style.display=card.dataset.name.includes(value)?'block':'none';
-});
-}
-</script>
+      <!-- MICRO -->
+      <div class="card" data-name="microéconomie">
+        <div class="icon">📊</div>
+        <h3>Microéconomie</h3>
+        <p>Notions et exercices de microéconomie.</p>
+        <button onclick="openCourse('Microéconomie')">
+          Explorer →
+        </button>
+      </div>
+
+      <!-- MTU -->
+      <div class="card" data-name="mtu">
+        <div class="icon">✍️</div>
+        <h3>MTU</h3>
+        <p>Méthodologie du travail universitaire.</p>
+        <button onclick="openCourse('MTU')">
+          Explorer →
+        </button>
+      </div>
+
+      <!-- COMPTABILITE -->
+      <div class="card" data-name="comptabilité">
+        <div class="icon">🧮</div>
+        <h3>Comptabilité</h3>
+        <p>Cours, exercices et résumés de comptabilité.</p>
+        <button onclick="openCourse('Comptabilité')">
+          Explorer →
+        </button>
+      </div>
+
+    </div>
+
+    <!-- COURSE RESOURCES -->
+    <section id="resources">
+
+      <h3 id="courseTitle"></h3>
+
+      <p>
+        Retrouvez ici les ressources pédagogiques
+        de cette matière.
+      </p>
+
+      <div class="resource">
+        📖 Cours PDF
+      </div>
+
+      <div class="resource">
+        📝 Résumés
+      </div>
+
+      <div class="resource">
+        ✍️ Exercices corrigés
+      </div>
+
+      <div class="resource">
+        📚 Examens et contrôles
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <strong>GESTION NADOR</strong>
+
+    <p>Université Mohammed Premier</p>
+
+    <p>Plateforme de ressources universitaires</p>
+
+    <p>© 2026 Gestion Nador - Tous droits réservés.</p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    function openCourse(name) {
+
+      const resources = document.getElementById("resources");
+
+      document.getElementById("courseTitle").textContent =
+        name;
+
+      resources.style.display = "block";
+
+      resources.scrollIntoView({
+        behavior: "smooth"
+      });
+
+    }
+
+    function filterCourses() {
+
+      const value = document
+        .getElementById("search")
+        .value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+      document.querySelectorAll(".card").forEach(card => {
+
+        const name = card.dataset.name
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+
+        card.style.display =
+          name.includes(value) ? "block" : "none";
+
+      });
+
+    }
+
+  </script>
 
 </body>
 </html>
