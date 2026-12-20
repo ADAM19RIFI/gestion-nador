@@ -1,180 +1,169 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Gestion Nador - Cours, résumés, exercices et examens pour les étudiants en Gestion à l'Université Mohammed Premier.">
-
   <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Gestion Nador - Plateforme universitaire de cours et examens.">
 
-  <title>Gestion Nador | Université Mohammed Premier</title>
+  <title>GESTION NADOR | Université Mohammed Premier</title>
 
-  <!-- CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <div class="logo">✦ GESTION NADOR</div>
-    <p>Université Mohammed Premier</p>
+  <header class="header">
+    <a href="#" class="logo">✦ GESTION <span>NADOR</span></a>
+
+    <div class="header-actions">
+      <button id="langBtn" class="lang-btn" onclick="toggleLanguage()">
+        العربية
+      </button>
+    </div>
   </header>
 
-  <!-- HERO -->
   <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow" data-fr="UNIVERSITÉ MOHAMMED PREMIER" data-ar="جامعة محمد الأول">
+        UNIVERSITÉ MOHAMMED PREMIER
+      </span>
 
-    <h1>
-      Bienvenue sur
-      <span>Gestion Nador</span>
-    </h1>
+      <h1 data-fr="Bienvenue sur Gestion Nador"
+          data-ar="مرحباً بكم في Gestion Nador">
+        Bienvenue sur Gestion Nador
+      </h1>
 
-    <p>
-      Votre plateforme universitaire pour apprendre,
-      réviser et réussir vos études.
-    </p>
+      <p data-fr="Votre espace universitaire pour apprendre, réviser et réussir."
+         data-ar="فضاؤكم الجامعي للتعلم والمراجعة والنجاح.">
+        Votre espace universitaire pour apprendre, réviser et réussir.
+      </p>
 
-    <div class="search">
-      <input
-        type="search"
-        id="search"
-        placeholder="Rechercher une matière..."
-        oninput="filterCourses()"
-        aria-label="Rechercher une matière"
-      >
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="search"
+          type="search"
+          placeholder="Rechercher une matière ou un document..."
+          data-fr-placeholder="Rechercher une matière ou un document..."
+          data-ar-placeholder="ابحث عن مادة أو وثيقة..."
+          oninput="filterCourses()">
+      </div>
     </div>
-
   </section>
 
-  <!-- MAIN -->
-  <main>
+  <main class="container">
 
-    <h2>📚 Nos 7 matières</h2>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow" data-fr="ESPACE ÉTUDIANT" data-ar="فضاء الطالب">
+          ESPACE ÉTUDIANT
+        </span>
+        <h2 data-fr="Nos 7 matières" data-ar="المواد السبعة">
+          Nos 7 matières
+        </h2>
+      </div>
+      <span class="count">07 MODULES</span>
+    </div>
 
     <div class="grid" id="grid">
 
-      <!-- MATH -->
       <article class="card" data-name="math">
         <div class="icon">📐</div>
-        <h3>Math</h3>
-        <p>Cours, résumés et exercices de mathématiques.</p>
-        <button onclick="openCourse('Math')">
-          Explorer →
-        </button>
+        <h3 data-fr="Math" data-ar="الرياضيات">Math</h3>
+        <p data-fr="Cours et exercices de mathématiques."
+           data-ar="دروس وتمارين الرياضيات.">Cours et exercices de mathématiques.</p>
+        <button onclick="openCourse('Math')" data-fr="Explorer →" data-ar="اكتشف ←">Explorer →</button>
       </article>
 
-      <!-- DROIT -->
       <article class="card" data-name="droit">
         <div class="icon">⚖️</div>
-        <h3>Droit</h3>
-        <p>Cours et résumés de droit.</p>
-        <button onclick="openCourse('Droit')">
-          Explorer →
-        </button>
+        <h3 data-fr="Droit" data-ar="القانون">Droit</h3>
+        <p data-fr="Cours et résumés de droit."
+           data-ar="دروس وملخصات القانون.">Cours et résumés de droit.</p>
+        <button onclick="openCourse('Droit')" data-fr="Explorer →" data-ar="اكتشف ←">Explorer →</button>
       </article>
 
-      <!-- INTRODUCTION -->
       <article class="card" data-name="introduction aux sciences de gestion">
         <div class="icon">📚</div>
-        <h3>Introduction aux sciences de gestion</h3>
-        <p>Découvrez les bases des sciences de gestion.</p>
-        <button onclick="openCourse('Introduction aux sciences de gestion')">
-          Explorer →
-        </button>
+        <h3 data-fr="Introduction aux sciences de gestion"
+            data-ar="مدخل لعلوم التسيير">Introduction aux sciences de gestion</h3>
+        <p data-fr="Les bases des sciences de gestion."
+           data-ar="أساسيات علوم التسيير.">Les bases des sciences de gestion.</p>
+        <button onclick="openCourse('Introduction aux sciences de gestion')" data-fr="Explorer →" data-ar="اكتشف ←">Explorer →</button>
       </article>
 
-      <!-- MACROECONOMIE -->
       <article class="card" data-name="macroéconomie">
         <div class="icon">📈</div>
-        <h3>Macroéconomie</h3>
-        <p>Cours et résumés de macroéconomie.</p>
-        <button onclick="openCourse('Macroéconomie')">
-          Explorer →
-        </button>
+        <h3 data-fr="Macroéconomie" data-ar="الاقتصاد الكلي">Macroéconomie</h3>
+        <p data-fr="Cours et notions de macroéconomie."
+           data-ar="دروس ومفاهيم الاقتصاد الكلي.">Cours et notions de macroéconomie.</p>
+        <button onclick="openCourse('Macroéconomie')" data-fr="Explorer →" data-ar="اكتشف ←">Explorer →</button>
       </article>
 
-      <!-- MICROECONOMIE -->
       <article class="card" data-name="microéconomie">
         <div class="icon">📊</div>
-        <h3>Microéconomie</h3>
-        <p>Notions et exercices de microéconomie.</p>
-        <button onclick="openCourse('Microéconomie')">
-          Explorer →
-        </button>
+        <h3 data-fr="Microéconomie" data-ar="الاقتصاد الجزئي">Microéconomie</h3>
+        <p data-fr="Théories et exercices de microéconomie."
+           data-ar="نظريات وتمارين الاقتصاد الجزئي.">Théories et exercices de microéconomie.</p>
+        <button onclick="openCourse('Microéconomie')" data-fr="Explorer →" data-ar="اكتشف ←">Explorer →</button>
       </article>
 
-      <!-- MTU -->
       <article class="card" data-name="mtu">
         <div class="icon">✍️</div>
-        <h3>MTU</h3>
-        <p>Méthodologie du travail universitaire.</p>
-        <button onclick="openCourse('MTU')">
-          Explorer →
-        </button>
+        <h3 data-fr="MTU" data-ar="منهجية العمل الجامعي">MTU</h3>
+        <p data-fr="Méthodologie du travail universitaire."
+           data-ar="منهجية العمل الجامعي.">Méthodologie du travail universitaire.</p>
+        <button onclick="openCourse('MTU')" data-fr="Explorer →" data-ar="اكتشف ←">Explorer →</button>
       </article>
 
-      <!-- COMPTABILITE -->
       <article class="card" data-name="comptabilité">
         <div class="icon">🧮</div>
-        <h3>Comptabilité</h3>
-        <p>Cours, exercices et résumés de comptabilité.</p>
-        <button onclick="openCourse('Comptabilité')">
-          Explorer →
-        </button>
+        <h3 data-fr="Comptabilité" data-ar="المحاسبة">Comptabilité</h3>
+        <p data-fr="Cours et exercices de comptabilité."
+           data-ar="دروس وتمارين المحاسبة.">Cours et exercices de comptabilité.</p>
+        <button onclick="openCourse('Comptabilité')" data-fr="Explorer →" data-ar="اكتشف ←">Explorer →</button>
       </article>
 
     </div>
 
-    <!-- RESOURCES -->
-    <section id="resources" aria-live="polite">
-
-      <h3 id="courseTitle">Ressources</h3>
-
-      <p>
-        Les ressources pédagogiques de cette matière
-        seront disponibles prochainement.
-      </p>
-
-      <div class="resource">
-        📖 Cours PDF
+    <section id="resources" class="resources" hidden>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow" data-fr="BIBLIOTHÈQUE" data-ar="المكتبة">
+            BIBLIOTHÈQUE
+          </span>
+          <h2 id="courseTitle">Ressources</h2>
+        </div>
+        <button class="back-btn" onclick="closeCourse()"
+          data-fr="← Retour" data-ar="رجوع ←">← Retour</button>
       </div>
 
-      <div class="resource">
-        📝 Résumés
+      <div class="resource-grid">
+        <div class="resource">📖 <span data-fr="Cours PDF" data-ar="الدروس PDF">Cours PDF</span></div>
+        <div class="resource">📝 <span data-fr="Résumés" data-ar="الملخصات">Résumés</span></div>
+        <div class="resource">✍️ <span data-fr="Exercices corrigés" data-ar="التمارين المصححة">Exercices corrigés</span></div>
+        <div class="resource">📚 <span data-fr="Examens" data-ar="الامتحانات">Examens</span></div>
       </div>
 
-      <div class="resource">
-        ✍️ Exercices corrigés
+      <div id="documents" class="documents">
+        <p data-fr="Aucun document disponible pour le moment."
+           data-ar="لا توجد وثائق متاحة حالياً.">
+          Aucun document disponible pour le moment.
+        </p>
       </div>
-
-      <div class="resource">
-        📚 Examens et contrôles
-      </div>
-
-      <p style="margin-top:15px;color:#d4a72c;">
-        Aucun document disponible pour le moment.
-      </p>
-
     </section>
 
   </main>
 
-  <!-- FOOTER -->
   <footer>
-
-    <strong>GESTION NADOR</strong>
-
+    <strong>✦ GESTION NADOR</strong>
     <p>Université Mohammed Premier</p>
-
-    <p>Votre espace de réussite universitaire.</p>
-
-    <p>© 2026 Gestion Nador - Tous droits réservés.</p>
-
+    <p data-fr="Votre espace de réussite universitaire."
+       data-ar="فضاؤكم للنجاح الجامعي.">Votre espace de réussite universitaire.</p>
+    <small>© 2026 GESTION NADOR</small>
   </footer>
 
-  <!-- JAVASCRIPT -->
   <script src="script.js"></script>
 
 </body>
