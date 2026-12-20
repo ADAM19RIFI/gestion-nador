@@ -5,10 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Gestion Nador - Plateforme universitaire de cours, résumés et exercices pour les étudiants de l'Université Mohammed Premier.">
+  <meta name="description" content="Gestion Nador - Cours, résumés, exercices et examens pour les étudiants en Gestion à l'Université Mohammed Premier.">
 
-  <title>Gestion Nador | Espace Universitaire</title>
+  <meta name="theme-color" content="#0b1020">
 
+  <title>Gestion Nador | Université Mohammed Premier</title>
+
+  <!-- CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -20,7 +23,7 @@
     <p>Université Mohammed Premier</p>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- HERO -->
   <section class="hero">
 
     <h1>
@@ -29,7 +32,7 @@
     </h1>
 
     <p>
-      Votre espace universitaire pour apprendre,
+      Votre plateforme universitaire pour apprendre,
       réviser et réussir vos études.
     </p>
 
@@ -39,12 +42,13 @@
         id="search"
         placeholder="Rechercher une matière..."
         oninput="filterCourses()"
+        aria-label="Rechercher une matière"
       >
     </div>
 
   </section>
 
-  <!-- MAIN CONTENT -->
+  <!-- MAIN -->
   <main>
 
     <h2>📚 Nos 7 matières</h2>
@@ -52,85 +56,85 @@
     <div class="grid" id="grid">
 
       <!-- MATH -->
-      <div class="card" data-name="math">
+      <article class="card" data-name="math">
         <div class="icon">📐</div>
         <h3>Math</h3>
         <p>Cours, résumés et exercices de mathématiques.</p>
         <button onclick="openCourse('Math')">
           Explorer →
         </button>
-      </div>
+      </article>
 
       <!-- DROIT -->
-      <div class="card" data-name="droit">
+      <article class="card" data-name="droit">
         <div class="icon">⚖️</div>
         <h3>Droit</h3>
         <p>Cours et résumés de droit.</p>
         <button onclick="openCourse('Droit')">
           Explorer →
         </button>
-      </div>
+      </article>
 
       <!-- INTRODUCTION -->
-      <div class="card" data-name="introduction aux sciences de gestion">
+      <article class="card" data-name="introduction aux sciences de gestion">
         <div class="icon">📚</div>
         <h3>Introduction aux sciences de gestion</h3>
         <p>Découvrez les bases des sciences de gestion.</p>
         <button onclick="openCourse('Introduction aux sciences de gestion')">
           Explorer →
         </button>
-      </div>
+      </article>
 
-      <!-- MACRO -->
-      <div class="card" data-name="macroéconomie">
+      <!-- MACROECONOMIE -->
+      <article class="card" data-name="macroéconomie">
         <div class="icon">📈</div>
         <h3>Macroéconomie</h3>
         <p>Cours et résumés de macroéconomie.</p>
         <button onclick="openCourse('Macroéconomie')">
           Explorer →
         </button>
-      </div>
+      </article>
 
-      <!-- MICRO -->
-      <div class="card" data-name="microéconomie">
+      <!-- MICROECONOMIE -->
+      <article class="card" data-name="microéconomie">
         <div class="icon">📊</div>
         <h3>Microéconomie</h3>
         <p>Notions et exercices de microéconomie.</p>
         <button onclick="openCourse('Microéconomie')">
           Explorer →
         </button>
-      </div>
+      </article>
 
       <!-- MTU -->
-      <div class="card" data-name="mtu">
+      <article class="card" data-name="mtu">
         <div class="icon">✍️</div>
         <h3>MTU</h3>
         <p>Méthodologie du travail universitaire.</p>
         <button onclick="openCourse('MTU')">
           Explorer →
         </button>
-      </div>
+      </article>
 
       <!-- COMPTABILITE -->
-      <div class="card" data-name="comptabilité">
+      <article class="card" data-name="comptabilité">
         <div class="icon">🧮</div>
         <h3>Comptabilité</h3>
         <p>Cours, exercices et résumés de comptabilité.</p>
         <button onclick="openCourse('Comptabilité')">
           Explorer →
         </button>
-      </div>
+      </article>
 
     </div>
 
-    <!-- COURSE RESOURCES -->
-    <section id="resources">
+    <!-- RESOURCES -->
+    <section id="resources" aria-live="polite">
 
-      <h3 id="courseTitle"></h3>
+      <h3 id="courseTitle">Ressources</h3>
 
       <p>
-        Retrouvez ici les ressources pédagogiques
-        de cette matière.
+        Les ressources pédagogiques de cette matière
+        seront disponibles prochainement.
       </p>
 
       <div class="resource">
@@ -149,6 +153,10 @@
         📚 Examens et contrôles
       </div>
 
+      <p style="margin-top:15px;color:#d4a72c;">
+        Aucun document disponible pour le moment.
+      </p>
+
     </section>
 
   </main>
@@ -160,54 +168,14 @@
 
     <p>Université Mohammed Premier</p>
 
-    <p>Plateforme de ressources universitaires</p>
+    <p>Votre espace de réussite universitaire.</p>
 
     <p>© 2026 Gestion Nador - Tous droits réservés.</p>
 
   </footer>
 
   <!-- JAVASCRIPT -->
-  <script>
-
-    function openCourse(name) {
-
-      const resources = document.getElementById("resources");
-
-      document.getElementById("courseTitle").textContent =
-        name;
-
-      resources.style.display = "block";
-
-      resources.scrollIntoView({
-        behavior: "smooth"
-      });
-
-    }
-
-    function filterCourses() {
-
-      const value = document
-        .getElementById("search")
-        .value
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
-
-      document.querySelectorAll(".card").forEach(card => {
-
-        const name = card.dataset.name
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "");
-
-        card.style.display =
-          name.includes(value) ? "block" : "none";
-
-      });
-
-    }
-
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>
